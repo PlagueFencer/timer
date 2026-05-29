@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ajastin</title>
+</head>
+<body>
+    <h1>Aika nyt:</h1>
+    <div id="kellonaika"></div>
+
+    <script>
+        function muutaPaivaksi(viikonpv) {
+            const paivanitLista = [
+                "Sunnuntai",
+                "Maanantai",
+                "Tiistai",
+                "Keskiviikko",
+                "Torstai",
+                "Perjantai",
+                "Lauantai"
+            ];
+            return paivanitLista[viikonpv];
+        }
+
+        function korjaaLuku(luku) {
+            if (luku < 10) {
+                return "0" + luku;
+            } else {
+                return luku;
+            }
+        }
+
+        function aloitaAjastin() {
+            var aika = new Date();
+            var tunnit = aika.getHours();
+            var minuutit = aika.getMinutes();
+            var sekunnit = aika.getSeconds();
+            var viikonpv = aika.getDay();
+
+            document.getElementById("kellonaika").innerHTML = 
+                "Tänään on " + muutaPaivaksi(viikonpv) + 
+                " ja kello on " + korjaaLuku(tunnit) + 
+                ":" + korjaaLuku(minuutit) + 
+                ":" + korjaaLuku(sekunnit);
+
+            setTimeout(aloitaAjastin, 1000);
+        }
+
+        aloitaAjastin();
+    </script>
+</body>
+</html>
